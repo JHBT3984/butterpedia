@@ -313,17 +313,15 @@
     event.preventDefault(); const form = event.currentTarget; const data = new FormData(form);
     const name = String(data.get('name') || '').trim();
     const observedOn = String(data.get('observed_on') || '').trim();
-    const specimenType = String(data.get('specimen_type') || '').trim();
     const errorBox = $('#form-error'); errorBox.hidden = true;
-    if (!name || !observedOn || !specimenType || !String(data.get('description') || '').trim()) { errorBox.textContent = '이름, 관찰일, 특징, 무엇인지를 모두 적어주세요.'; errorBox.hidden = false; return; }
-    if (specimenType.includes('진짜 나비')) { errorBox.textContent = '진짜 나비는 이 도감에 기록할 수 없어요.'; errorBox.hidden = false; return; }
+    if (!name || !observedOn || !String(data.get('description') || '').trim()) { errorBox.textContent = '이름, 관찰일, 특징을 모두 적어주세요.'; errorBox.hidden = false; return; }
     if (!chosenPhoto) { errorBox.textContent = '표본 사진을 먼저 선택해 주세요.'; errorBox.hidden = false; return; }
     const button = $('#submit-specimen'); button.disabled = true; button.textContent = '인덱스에 기록 중…';
     try {
       const deleteToken = remote ? `${crypto.randomUUID()}${crypto.randomUUID()}` : '';
       const image_url = await uploadPhoto(chosenPhoto);
       const record = {
-        name, observed_on: observedOn, specimen_type: specimenType, category: '기록', image_url,
+        name, observed_on: observedOn, category: '기록', image_url,
         description: String(data.get('description') || '').trim()
       };
       if (remote) {

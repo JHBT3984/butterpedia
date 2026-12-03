@@ -67,7 +67,6 @@
           <label class="field"><span>이름 <b>*</b></span><input name="name" required maxlength="80" placeholder="예: 창문에 비친 오후" /></label>
           <label class="field"><span>관찰일 <b>*</b></span><input name="observed_on" type="date" required /></label>
           <label class="field"><span>특징 <b>*</b></span><textarea name="description" required rows="3" maxlength="600" placeholder="날개처럼 보이는 부분, 색, 생김새를 적어주세요."></textarea></label>
-          <label class="field"><span>무엇인지 <b>*</b></span><input name="specimen_type" required maxlength="120" placeholder="예: 장갑, 종이, 그림자" /></label>
           <p class="form-hint">진짜 나비는 기록하지 않습니다. 사진은 8MB 이하로 올려주세요.</p>
           <p class="form-error" id="form-error" role="alert" hidden></p>
           <button class="submit-button" type="submit" id="submit-specimen">인덱스에 기록하기 <span>↗</span></button>
@@ -100,6 +99,6 @@
     <div class="camera-controls"><button class="outline-button" id="camera-fallback" type="button">기기 카메라 열기</button><button class="shutter-button" id="capture-photo" type="button" disabled><span></span> 촬영</button></div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261203-3"></script>
+  <script src="app.js?v=20261203-4"></script>
 </body>
 </html>

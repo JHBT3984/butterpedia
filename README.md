@@ -25,21 +25,21 @@ python3 -m http.server 8000
 
 1. Supabase 프로젝트를 만듭니다.
 2. Dashboard의 **SQL Editor**에서 `supabase-setup.sql` 내용을 실행합니다. 이 파일은 공개 열람과 익명 업로드를 허용하므로, 공개 아카이브로 배포할 때에만 사용하세요.
-3. 이미 표본 테이블을 운영 중이라면 먼저 `specimen-fields-migration.sql`을 실행해 새 입력 항목을 추가합니다.
+3. 이미 표본 테이블을 운영 중이라면 `specimen-fields-migration.sql`을 실행해 관찰일 필드가 있는지 확인합니다.
 4. 프로젝트 URL과 **anon/public key**를 `config.js`의 `url`, `anonKey`에 입력합니다. `service_role` 키는 절대로 브라우저 코드에 넣지 마세요.
 5. `index.html`, `archive.html`, `styles.css`, `app.js`, `config.js`, `assets/`를 HTTPS 정적 호스팅에 배포합니다. Vercel, Netlify, GitHub Pages 등 정적 호스트를 사용할 수 있습니다.
 
-Supabase에 연결한 뒤 모든 방문자는 같은 공개 기록을 보며, 새 기록도 공용 데이터베이스와 사진 저장소에 올라갑니다. 표본 폼에는 사진, 이름, 관찰일, 특징, 무엇인지 항목만 표시됩니다. 별도 계정이나 서버 런타임은 필요하지 않습니다.
+Supabase에 연결한 뒤 모든 방문자는 같은 공개 기록을 보며, 새 기록도 공용 데이터베이스와 사진 저장소에 올라갑니다. 표본 폼에는 사진, 이름, 관찰일, 특징 항목만 표시됩니다. 별도 계정이나 서버 런타임은 필요하지 않습니다.
 
 ## 댓글과 운영자 공지
 
-업데이트된 `supabase-setup.sql`을 Supabase **SQL Editor**에서 다시 실행해 댓글과 공지 테이블을 추가하세요. 이미 표본 테이블이 있다면 `specimen-fields-migration.sql`도 한 번 실행해야 새 표본을 저장할 수 있습니다.
+업데이트된 `supabase-setup.sql`을 Supabase **SQL Editor**에서 다시 실행해 댓글과 공지 테이블을 추가하세요. 기존 표본 테이블에서 관찰일을 저장할 수 없다면 `specimen-fields-migration.sql`을 한 번 실행하세요.
 
 방문자는 표본 상세 화면에 이름(선택)과 댓글을 남길 수 있습니다. 댓글은 모두에게 공개됩니다. 댓글 작성자는 댓글을 남긴 브라우저에서 삭제할 수 있고, 운영자는 로그인 후 모든 댓글을 삭제할 수 있습니다. 작성자 확인용 비밀 키는 해당 브라우저에만 보관되므로 브라우저 저장 데이터를 지우면 작성자 삭제 권한을 잃을 수 있습니다. 기존 댓글은 운영자만 삭제할 수 있습니다. 연락처나 민감한 개인정보는 댓글에 적지 않도록 안내하세요.
 
 공지 작성은 Supabase Auth 이메일 일회용 링크 로그인과 관리자 허용 목록으로 제한됩니다.
 
-1. Supabase Dashboard → **Authentication → URL Configuration**에서 Redirect URLs에 `https://jhbt3984.github.io/butterpedia/`를 추가합니다.
+1. Supabase Dashboard → **Authentication → URL Configuration**에서 Site URL을 `https://jhbt3984.github.io/butterpedia/`로 설정하고, Redirect URLs에도 `https://jhbt3984.github.io/butterpedia/archive.html`을 정확히 추가합니다. 로그인 코드의 이동 주소와 허용 URL이 일치하지 않으면 Supabase가 Site URL로 되돌립니다.
 2. 사이트의 표본 페이지 하단에서 **운영자 로그인**을 누르고, 운영자로 쓸 이메일로 로그인 링크를 받습니다. 링크를 눌러 사이트에 돌아옵니다.
 3. 운영자 화면에 표시되는 한 줄 SQL을 Supabase Dashboard → **SQL Editor**에서 실행합니다. 이메일은 GitHub의 공개 파일에 저장되지 않습니다.
 4. 표본 페이지를 다시 열어 **운영자 로그인**을 누르면 공지 작성 폼이 나타납니다.
@@ -53,7 +53,7 @@ Supabase에 연결한 뒤 모든 방문자는 같은 공개 기록을 보며, �
 - 빈 아카이브에서 방문자가 첫 표본부터 추가하는 방식
 - 모바일 카메라 입력, 파일 선택, 드래그 앤 드롭
 - 페이지 안 카메라 미리보기와 촬영, 브라우저 미지원 시 기기 카메라 대안
-- 사진, 이름, 관찰일, 특징, 무엇인지의 다섯 항목으로 표본 기록
+- 사진, 이름, 관찰일, 특징 네 가지 항목으로 표본 기록
 - 공개 아카이브 목록, 검색, 상세 보기
 - 표본별 공개 댓글과 이름 선택 입력
 - 댓글 작성자와 운영자만 가능한 삭제 기능

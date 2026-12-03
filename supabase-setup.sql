@@ -5,7 +5,6 @@ create table if not exists public.specimens (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(name) between 1 and 80),
   category text not null check (char_length(category) between 1 and 40),
-  specimen_type text not null default '',
   description text not null default '' check (char_length(description) <= 600),
   observed_on date,
   location text not null default '',
@@ -19,7 +18,6 @@ create table if not exists public.specimens (
 );
 
 alter table public.specimens add column if not exists observed_on date;
-alter table public.specimens add column if not exists specimen_type text not null default '';
 alter table public.specimens add column if not exists location text not null default '';
 alter table public.specimens add column if not exists dimensions text not null default '';
 alter table public.specimens add column if not exists color_pattern text not null default '';
