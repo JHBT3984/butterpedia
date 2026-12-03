@@ -699,3 +699,16 @@ body{--accent:#ffef00;color:var(--ink)}
   .archive-page .comment-meta time,.archive-page .delete-comment,.archive-page .camera-placeholder small{font-size:10px}
   .archive-page .camera-placeholder p,.archive-page .camera-error,.archive-page .shutter-button{font-size:13px}
 }
+.archive-page .collection-guide{margin:0 0 24px;padding:18px 20px;background:#ffef00;color:#080808}
+.archive-page .collection-guide h3{margin:0 0 7px;font-size:19px;font-weight:600}
+.archive-page .collection-guide p{margin:0;font-size:15px;line-height:1.75}
+.archive-page .notice-heading{align-items:center}
+.archive-page .notice-login{display:inline-flex;align-items:center;gap:16px;border:0;background:#080808;color:#ffef00;padding:13px 17px;font-size:15px;font-weight:600!important;text-decoration:none;line-height:1.3}
+.archive-page .notice-login span{font-size:16px}
+.archive-page .notice-login:hover,.archive-page .notice-login:focus-visible{background:#fff;color:#080808;outline:2px solid #080808;outline-offset:2px}
+@media(max-width:600px){
+  .archive-page .collection-guide{margin-bottom:18px;padding:15px}
+  .archive-page .collection-guide h3{font-size:17px}
+  .archive-page .collection-guide p{font-size:13px;line-height:1.8}
+  .archive-page .notice-login{gap:9px;padding:11px 13px;font-size:13px}
+}

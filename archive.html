@@ -7,7 +7,7 @@
   <meta name="description" content="세상의 모든 나비를 모으는 공용 나비 표본 아카이브." />
   <title>나비 표본 — BUTTERFLY ARCHIVE</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261203-2" />
+  <link rel="stylesheet" href="styles.css?v=20261203-3" />
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -29,11 +29,15 @@
           <div><p class="eyebrow">모두의 컬렉션 <span class="accent-dot">●</span></p><h2>나비 표본 <span class="collection-count" id="collection-count">(00)</span></h2></div>
           <p class="section-note">서로 다른 사물이<br />한 권의 도감에 모입니다.</p>
         </div>
+        <section class="collection-guide" aria-labelledby="collection-guide-heading">
+          <h3 id="collection-guide-heading">어떤 나비를 수집하나요?</h3>
+          <p>나비 형태를 가진 어떤 것이든 나비가 될 수 있다라는 취지를 가진 행사입니다. 진짜 나비를 찍는 것이 아닌 나비 형태의 무언가를 찍어, 나비를 등록해주시면 됩니다.</p>
+        </section>
         <div class="archive-toolbar">
           <label class="search-box"><span>⌕</span><input type="search" id="search-input" placeholder="표본 검색" aria-label="표본 검색" /></label>
         </div>
         <section class="notices" aria-labelledby="notice-heading">
-          <div class="notice-heading"><p class="eyebrow">ARCHIVE NOTICE</p><button class="notice-login" id="open-notice-manager" type="button">운영자 로그인</button></div>
+          <div class="notice-heading"><p class="eyebrow">ARCHIVE NOTICE</p><button class="notice-login" id="open-notice-manager" type="button">공지 올리기 <span aria-hidden="true">↗</span></button></div>
           <h2 id="notice-heading">공지</h2>
           <div id="notice-list" class="notice-list"><p class="notice-empty">공지를 불러오는 중입니다.</p></div>
         </section>
@@ -96,6 +100,6 @@
     <div class="camera-controls"><button class="outline-button" id="camera-fallback" type="button">기기 카메라 열기</button><button class="shutter-button" id="capture-photo" type="button" disabled><span></span> 촬영</button></div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261203-2"></script>
+  <script src="app.js?v=20261203-3"></script>
 </body>
 </html>
