@@ -566,3 +566,136 @@ body :is(h1,h2,h3,strong,b,.poster-wordmark,.poster-link,.poster-side-action,.br
 @media(max-width:600px){
   .poster-wordmark{font-size:clamp(50px,14.5vw,74px)}
 }
+
+/* 2026-12-03: SF Mango Bingsoo poster edition + process yellow. */
+@font-face{
+  font-family:'SF Mango Bingsoo';
+  src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2106@1.1/SF_IceMango.woff') format('woff');
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+}
+:root{--paper:#fff;--ink:#080808;--muted:#555;--line:#dedede;--accent:#ffef00;--sans:'SF Mango Bingsoo',sans-serif;--serif:'SF Mango Bingsoo',sans-serif}
+body,body *{font-family:'SF Mango Bingsoo',sans-serif!important}
+button,input,textarea,select{font-family:'SF Mango Bingsoo',sans-serif!important}
+body{--accent:#ffef00;color:var(--ink)}
+.archive-page .add-button,.submit-button,.photo-action.camera-action,.delete-specimen{background:#ffef00;border-color:#ffef00;color:#080808}
+.archive-page .add-button:hover,.submit-button:hover,.photo-action.camera-action:hover,.delete-specimen:hover{background:#080808;border-color:#080808;color:#ffef00}
+.archive-page .search-box:focus-within,.field input:focus,.field textarea:focus{border-color:#ffef00}
+.archive-page .card-number{color:#080808;background:#ffef00}
+.archive-page .notice-item{border-color:#dedede}
+.archive-page .notices{background:#ffef00;color:#080808}
+.archive-page .notices .notice-empty,.archive-page .notice-item p,.archive-page .notice-item time{color:#333}
+.archive-page .notice-item{border-color:#08080855}
+.archive-page .notice-login{color:#080808}
+.archive-page .delete-comment:hover,.archive-page .delete-specimen span{color:#080808}
+.archive-page .detail-feature-heading{font-size:11px;margin:14px 0 0}
+.archive-page .category-list,.archive-page .card-category{display:none!important}
+.archive-page .archive-toolbar{display:flex;justify-content:flex-end}
+.archive-page .field-grid{display:flex;flex-direction:column}
+
+.home-page{min-height:100svh;background:#fff;color:#080808;overflow-x:hidden}
+.mango-home{position:relative;isolation:isolate;min-height:100svh;width:100%;max-width:none;margin:0;padding:clamp(28px,6vw,90px) 6vw clamp(28px,5vw,72px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,54px);background-color:#fff}
+.mango-home::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:72%;background-color:#101010;background-image:radial-gradient(ellipse at 22% 30%,#333 0 1px,transparent 1.7px),radial-gradient(ellipse at 74% 57%,#272727 0 1px,transparent 1.8px),radial-gradient(ellipse at 48% 80%,#242424 0 1px,transparent 1.6px),linear-gradient(178deg,#080808 0%,#1a1a1a 58%,#050505 100%);background-size:7px 7px,11px 11px,13px 13px,100% 100%;clip-path:polygon(0 0,100% 0,100% 76%,90% 79%,79% 77%,68% 82%,56% 78%,46% 83%,34% 78%,24% 81%,12% 77%,0 81%)}
+.mango-heading{margin:0;text-align:center}
+.mango-heading h1{margin:0;font:900 clamp(54px,10vw,124px)/.98 'SF Mango Bingsoo',sans-serif;letter-spacing:-.045em}
+.mango-heading h1 span,.mango-tagline,.mango-subtitle,.mango-actions a{display:inline-block;background:#ffef00;color:#080808;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mango-heading h1 span{padding:.02em .16em .11em}
+.mango-message{display:grid;justify-items:center;gap:14px;text-align:center;max-width:min(100%,1100px)}
+.mango-tagline{margin:0;padding:.07em .12em .13em;font:900 clamp(28px,6.3vw,78px)/1.15 'SF Mango Bingsoo',sans-serif;letter-spacing:-.035em;transition:opacity .18s,transform .18s}
+.mango-tagline.is-changing{opacity:.15;transform:translateY(5px)}
+.mango-subtitle{margin:0;padding:.2em .55em;font:500 clamp(14px,2.2vw,24px)/1.5 'SF Mango Bingsoo',sans-serif}
+.mango-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}
+.mango-actions a{padding:12px 17px;text-decoration:none;font:600 clamp(14px,1.8vw,20px)/1.35 'SF Mango Bingsoo',sans-serif;transition:transform .2s,background .2s,color .2s}
+.mango-actions a span{margin-left:12px;font-size:.85em}
+.mango-actions a:hover,.mango-actions a:focus-visible{background:#080808;color:#ffef00;transform:translateY(-3px)}
+.mango-footnote{position:absolute;bottom:clamp(18px,3vh,40px);margin:0;font-size:clamp(12px,1.5vw,17px);text-align:center}
+.mango-heading h1,.mango-tagline{font-weight:900!important}
+.mango-subtitle,.mango-actions a{font-weight:600!important}
+.archive-page .brand,.archive-page .section-heading h2,.archive-page .notices>h2,.archive-page .notice-item h3,.archive-page .detail-copy h2,.archive-page .comments-heading h3,.archive-page .submit-button{font-weight:600!important}
+.archive-page .accent-dot,.archive-page .text-link span,.archive-page .text-link-button span,.archive-page .outline-button span,.archive-page .load-more span,.archive-page .form-error,.archive-page .picker-plus,.archive-page .camera-crosshair{color:#080808}
+.archive-page .card-number,.archive-page .submit-button span{color:#080808}
+.archive-page .notices .eyebrow,.archive-page .notice-dialog-body>.eyebrow{color:#444}
+.archive-page .field input:focus,.archive-page .field textarea:focus{box-shadow:0 1px #ffef00}
+@media(max-width:600px){
+  .mango-home{min-height:100svh;padding:34px 18px 70px;gap:25px}
+  .mango-home::before{height:69%;clip-path:polygon(0 0,100% 0,100% 78%,82% 81%,67% 77%,48% 82%,30% 78%,15% 81%,0 77%)}
+  .mango-heading h1{font-size:clamp(48px,15vw,76px)}
+  .mango-tagline{font-size:clamp(27px,8.6vw,42px);max-width:100%;}
+  .mango-subtitle{font-size:13px}
+  .mango-actions{width:100%;gap:9px}
+  .mango-actions a{padding:11px 12px;font-size:13px}
+  .mango-footnote{bottom:18px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.mango-tagline,.mango-actions a{transition:none}}
+
+/* Improve legibility for the primary actions and the full specimen archive. */
+.mango-actions a{font-size:clamp(17px,2.15vw,24px);padding:14px 20px}
+.archive-page .topbar .brand{font-size:18px}
+.archive-page .main-nav{font-size:15px}
+.archive-page .add-button{font-size:14px;padding:12px 16px}
+.archive-page .eyebrow{font-size:12px}
+.archive-page .section-heading h2{font-size:clamp(27px,2.6vw,35px)}
+.archive-page .section-note{font-size:13px}
+.archive-page .search-box input{font-size:13px}
+.archive-page .notice-login{font-size:13px}
+.archive-page .notices>h2{font-size:23px}
+.archive-page .notice-item time{font-size:11px}
+.archive-page .notice-item h3{font-size:16px}
+.archive-page .notice-item p,.archive-page .notice-empty{font-size:14px}
+.archive-page .status-line,.archive-page .connection-state{font-size:10px}
+.archive-page .card-name{font-size:14px}
+.archive-page .card-number{font-size:10px}
+.archive-page .card-date{font-size:10px}
+.archive-page .card-description{font-size:11px}
+.archive-page .collection-count{font-size:12px}
+.archive-page .field>span{font-size:13px}
+.archive-page .field input,.archive-page .field textarea,.archive-page .field select{font-size:15px}
+.archive-page .form-hint,.archive-page .form-error{font-size:11px}
+.archive-page .photo-action,.archive-page .submit-button,.archive-page .outline-button,.archive-page .load-more,.archive-page .text-link-button{font-size:14px}
+.archive-page .picker-placeholder strong{font-size:16px}
+.archive-page .picker-placeholder small{font-size:12px}
+.archive-page .detail-copy h2{font-size:32px}
+.archive-page .detail-facts dt{font-size:11px}
+.archive-page .detail-facts dd,.archive-page .detail-description{font-size:14px}
+.archive-page .detail-feature-heading{font-size:14px}
+.archive-page .detail-copy .detail-date{font-size:11px}
+.archive-page .comments-heading h3{font-size:22px}
+.archive-page .comment-item strong{font-size:13px}
+.archive-page .comment-item p,.archive-page .comment-empty{font-size:14px}
+.archive-page .comment-form .field input,.archive-page .comment-form .field textarea{font-size:14px}
+.archive-page .comment-form .submit-button{font-size:14px}
+.archive-page .footer>span{font-size:10px}
+.archive-page .comment-meta time,.archive-page .delete-comment,.archive-page .camera-placeholder small{font-size:11px}
+.archive-page .camera-placeholder p,.archive-page .camera-error,.archive-page .shutter-button{font-size:14px}
+@media(max-width:600px){
+  .mango-actions a{font-size:16px;padding:13px 14px}
+  .archive-page .topbar .brand{font-size:16px}
+  .archive-page .main-nav{font-size:13px}
+  .archive-page .add-button{font-size:12px;padding:10px 12px}
+  .archive-page .eyebrow{font-size:11px}
+  .archive-page .section-heading h2{font-size:25px}
+  .archive-page .section-note{font-size:11px}
+  .archive-page .search-box input{font-size:14px}
+  .archive-page .notice-login{font-size:12px}
+  .archive-page .notices>h2{font-size:21px}
+  .archive-page .notice-item h3{font-size:15px}
+  .archive-page .notice-item p,.archive-page .notice-empty{font-size:13px}
+  .archive-page .card-name{font-size:12px}
+  .archive-page .card-number{font-size:9px}
+  .archive-page .card-date{font-size:9px}
+  .archive-page .card-description{font-size:10px}
+  .archive-page .collection-count{font-size:11px}
+  .archive-page .field>span{font-size:12px}
+  .archive-page .field input,.archive-page .field textarea,.archive-page .field select{font-size:15px}
+  .archive-page .photo-action,.archive-page .submit-button,.archive-page .outline-button,.archive-page .load-more,.archive-page .text-link-button{font-size:13px}
+  .archive-page .picker-placeholder strong{font-size:14px}
+  .archive-page .picker-placeholder small{font-size:11px}
+  .archive-page .detail-copy h2{font-size:28px}
+  .archive-page .detail-facts dd,.archive-page .detail-description{font-size:13px}
+  .archive-page .comment-item p,.archive-page .comment-empty{font-size:13px}
+  .archive-page .comment-form .field input,.archive-page .comment-form .field textarea{font-size:14px}
+  .archive-page .footer>span{font-size:9px}
+  .archive-page .comment-meta time,.archive-page .delete-comment,.archive-page .camera-placeholder small{font-size:10px}
+  .archive-page .camera-placeholder p,.archive-page .camera-error,.archive-page .shutter-button{font-size:13px}
+}

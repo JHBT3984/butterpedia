@@ -11,7 +11,6 @@
   const grid = $('#specimen-grid');
   const gridEmpty = $('#archive-empty');
   let specimens = [];
-  let selectedCategory = '전체';
   let chosenPhoto = null;
   let cameraStream = null;
   let toastTimer;
@@ -36,30 +35,15 @@
     const d = new Date(value); if (Number.isNaN(d.getTime())) return '';
     return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   };
-  const listCategories = () => [...new Set(specimens.map((s) => s.category).filter((name) => name && name !== '진짜 나비'))];
-  const applyRequestedCategory = () => {
-    const requested = new URLSearchParams(location.search).get('category');
-    if (requested && listCategories().includes(requested)) selectedCategory = requested;
-  };
-
-  function updateCategoryControls() {
-    const all = listCategories();
-    const list = $('#category-list');
-    list.innerHTML = ['전체', ...all].map((name) => `<button class="category-chip ${selectedCategory === name ? 'selected' : ''}" data-category="${escapeHTML(name)}">${escapeHTML(name)}${name === '전체' ? ` <span>${String(specimens.length).padStart(2, '0')}</span>` : ''}</button>`).join('');
-    list.querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
-      selectedCategory = button.dataset.category; updateCategoryControls(); renderSpecimens();
-    }));
-  }
-
   function renderSpecimens() {
     const query = $('#search-input').value.trim().toLowerCase();
-    const filtered = specimens.filter((s) => (selectedCategory === '전체' || s.category === selectedCategory) && (!query || `${s.name} ${s.category} ${s.description || ''}`.toLowerCase().includes(query)));
-    $('#result-label').textContent = selectedCategory === '전체' ? '최근 등록된 표본' : `${selectedCategory} 카테고리`;
+    const filtered = specimens.filter((s) => (!query || `${s.name} ${s.observer || ''} ${s.specimen_type || ''} ${s.description || ''}`.toLowerCase().includes(query)));
+    $('#result-label').textContent = '최근 등록된 표본';
     if ($('#nav-count')) $('#nav-count').textContent = String(specimens.length).padStart(2, '0');
     $('#collection-count').textContent = `(${String(specimens.length).padStart(2, '0')})`;
     gridEmpty.hidden = filtered.length !== 0;
     $('#load-error').hidden = true;
-    grid.innerHTML = filtered.map((s, index) => `<article class="specimen-card specimen-size-${index % 6}" tabindex="0" role="button" aria-label="표본 ${escapeHTML(s.name)} 자세히 보기" data-id="${escapeHTML(s.id)}"><div class="card-image-wrap"><img class="card-image" src="${escapeHTML(s.image_url || 'assets/hero-butterfly.png')}" alt="${escapeHTML(s.name)}" loading="lazy" /><span class="card-number">${String(specimens.indexOf(s) + 1).padStart(3, '0')}</span><span class="card-category">${escapeHTML(s.category)}</span></div><div class="card-meta"><span class="card-name">${escapeHTML(s.name)}</span><time class="card-date">${dateLabel(s.created_at)}</time></div>${s.description ? `<p class="card-description">${escapeHTML(s.description)}</p>` : ''}</article>`).join('');
+    grid.innerHTML = filtered.map((s, index) => `<article class="specimen-card specimen-size-${index % 6}" tabindex="0" role="button" aria-label="표본 ${escapeHTML(s.name)} 자세히 보기" data-id="${escapeHTML(s.id)}"><div class="card-image-wrap"><img class="card-image" src="${escapeHTML(s.image_url || 'assets/hero-butterfly.png')}" alt="${escapeHTML(s.name)}" loading="lazy" /><span class="card-number">${String(specimens.indexOf(s) + 1).padStart(3, '0')}</span></div><div class="card-meta"><span class="card-name">${escapeHTML(s.name)}</span><time class="card-date">${dateLabel(s.created_at)}</time></div>${s.description ? `<p class="card-description">${escapeHTML(s.description)}</p>` : ''}</article>`).join('');
     grid.querySelectorAll('.specimen-card').forEach((card) => {
       const open = () => showDetail(card.dataset.id); card.addEventListener('click', open);
       card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
@@ -200,14 +184,14 @@
       catch { specimens = []; }
       specimens = specimens.filter((item) => !String(item.id).startsWith('preview-') && item.category !== '진짜 나비');
       localStorage.setItem(STORE_KEY, JSON.stringify(specimens));
-      applyRequestedCategory(); setConnection('로컬 미리보기 · 이 기기에만 저장', 'offline'); updateCategoryControls(); renderSpecimens(); return;
+      setConnection('로컬 미리보기 · 이 기기에만 저장', 'offline'); renderSpecimens(); return;
     }
     setConnection('공개 인덱스 불러오는 중');
     $('#load-error').hidden = true;
     try {
       const response = await fetch(endpoint('/rest/v1/specimens?select=*&order=created_at.desc'), { headers: headers() });
       if (!response.ok) throw new Error(await response.text());
-      specimens = (await response.json()).filter((item) => item.category !== '진짜 나비'); applyRequestedCategory(); setConnection('모두의 인덱스 연결됨', 'connected'); updateCategoryControls(); renderSpecimens();
+      specimens = (await response.json()).filter((item) => item.category !== '진짜 나비'); setConnection('모두의 인덱스 연결됨', 'connected'); renderSpecimens();
     } catch (error) {
       console.error('Archive load failed:', error); setConnection('연결 오류', 'offline'); grid.innerHTML = ''; gridEmpty.hidden = true; $('#load-error').hidden = false;
     }
@@ -217,16 +201,12 @@
     const item = specimens.find((s) => String(s.id) === String(id)); if (!item) return;
     activeSpecimenId = item.id;
     const facts = [
-      ['관찰일', item.observed_on && dateLabel(item.observed_on)],
-      ['발견 장소', item.location],
-      ['크기', item.dimensions],
-      ['색과 무늬', item.color_pattern],
-      ['재질', item.material],
-      ['형태', item.form]
+      ['관찰인', item.observer],
+      ['무엇인지', item.specimen_type]
     ].filter(([, value]) => value);
     const factsMarkup = facts.length ? `<dl class="detail-facts">${facts.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join('')}</dl>` : '';
     const canDelete = !remote || Boolean(getOwnerToken(item.id));
-    $('#detail-content').innerHTML = `<div class="detail-layout"><img src="${escapeHTML(item.image_url || 'assets/orange-butterfly.png')}" alt="${escapeHTML(item.name)}"/><div class="detail-copy"><p class="eyebrow">모두의 인덱스에 기록된 표본</p><h2>${escapeHTML(item.name)}</h2><p class="detail-category">${escapeHTML(item.category)}</p>${factsMarkup}<p class="detail-description">${escapeHTML(item.description || '아직 적힌 이야기가 없습니다.')}</p><p class="detail-date">등록일 ${dateLabel(item.created_at)}</p>${canDelete ? `<button class="delete-specimen" id="delete-specimen" type="button" data-id="${escapeHTML(item.id)}">이 표본 삭제 <span>×</span></button>` : ''}</div></div><section class="comments-section" aria-labelledby="comments-heading"><div class="comments-heading"><p class="eyebrow">SPECIMEN NOTES</p><h3 id="comments-heading">댓글</h3></div><div id="comment-list" class="comment-list"></div><form id="comment-form" class="comment-form"><label class="field"><span>이름 <small>(선택)</small></span><input name="author" maxlength="40" placeholder="익명" /></label><label class="field"><span>댓글 <b>*</b></span><textarea name="body" required maxlength="1000" rows="3" placeholder="표본에 대한 생각을 남겨주세요."></textarea></label><p id="comment-status" class="form-hint" role="status" aria-live="polite"></p><button class="submit-button" id="submit-comment" type="submit">댓글 남기기 <span>↗</span></button></form></section>`;
+    $('#detail-content').innerHTML = `<div class="detail-layout"><img src="${escapeHTML(item.image_url || 'assets/orange-butterfly.png')}" alt="${escapeHTML(item.name)}"/><div class="detail-copy"><p class="eyebrow">모두의 인덱스에 기록된 표본</p><h2>${escapeHTML(item.name)}</h2>${factsMarkup}<h3 class="detail-feature-heading">특징</h3><p class="detail-description">${escapeHTML(item.description || '아직 적힌 이야기가 없습니다.')}</p><p class="detail-date">등록일 ${dateLabel(item.created_at)}</p>${canDelete ? `<button class="delete-specimen" id="delete-specimen" type="button" data-id="${escapeHTML(item.id)}">이 표본 삭제 <span>×</span></button>` : ''}</div></div><section class="comments-section" aria-labelledby="comments-heading"><div class="comments-heading"><p class="eyebrow">SPECIMEN NOTES</p><h3 id="comments-heading">댓글</h3></div><div id="comment-list" class="comment-list"></div><form id="comment-form" class="comment-form"><label class="field"><span>이름 <small>(선택)</small></span><input name="author" maxlength="40" placeholder="익명" /></label><label class="field"><span>댓글 <b>*</b></span><textarea name="body" required maxlength="1000" rows="3" placeholder="표본에 대한 생각을 남겨주세요."></textarea></label><p id="comment-status" class="form-hint" role="status" aria-live="polite"></p><button class="submit-button" id="submit-comment" type="submit">댓글 남기기 <span>↗</span></button></form></section>`;
     $('#detail-dialog').showModal();
     $('#comment-form').addEventListener('submit', submitComment);
     loadComments(item.id);
@@ -256,7 +236,7 @@
         localStorage.setItem(STORE_KEY, JSON.stringify(specimens));
       }
       specimens = specimens.filter((specimen) => String(specimen.id) !== String(item.id));
-      updateCategoryControls(); renderSpecimens(); $('#detail-dialog').close();
+      renderSpecimens(); $('#detail-dialog').close();
       announce('표본을 삭제했어요.');
     } catch (error) {
       button.disabled = false; button.innerHTML = '이 표본 삭제 <span>×</span>';
@@ -332,23 +312,18 @@
   async function saveSpecimen(event) {
     event.preventDefault(); const form = event.currentTarget; const data = new FormData(form);
     const name = String(data.get('name') || '').trim();
-    const category = String(data.get('category') || '').trim();
+    const observer = String(data.get('observer') || '').trim();
+    const specimenType = String(data.get('specimen_type') || '').trim();
     const errorBox = $('#form-error'); errorBox.hidden = true;
-    if (!name || !category) { errorBox.textContent = '이름과 카테고리를 적어주세요.'; errorBox.hidden = false; return; }
-    if (category === '진짜 나비') { errorBox.textContent = '진짜 나비는 이 도감에 기록하지 않아요.'; errorBox.hidden = false; return; }
+    if (!name || !observer || !specimenType || !String(data.get('description') || '').trim()) { errorBox.textContent = '이름, 관찰인, 특징, 무엇인지를 모두 적어주세요.'; errorBox.hidden = false; return; }
+    if (specimenType.includes('진짜 나비')) { errorBox.textContent = '진짜 나비는 이 도감에 기록할 수 없어요.'; errorBox.hidden = false; return; }
     if (!chosenPhoto) { errorBox.textContent = '표본 사진을 먼저 선택해 주세요.'; errorBox.hidden = false; return; }
     const button = $('#submit-specimen'); button.disabled = true; button.textContent = '인덱스에 기록 중…';
     try {
       const deleteToken = remote ? `${crypto.randomUUID()}${crypto.randomUUID()}` : '';
       const image_url = await uploadPhoto(chosenPhoto);
       const record = {
-        name, category, image_url,
-        observed_on: String(data.get('observed_on') || '') || null,
-        location: String(data.get('location') || '').trim(),
-        dimensions: String(data.get('dimensions') || '').trim(),
-        color_pattern: String(data.get('color_pattern') || '').trim(),
-        material: String(data.get('material') || '').trim(),
-        form: String(data.get('form') || '').trim(),
+        name, observer, specimen_type: specimenType, category: '기록', image_url,
         description: String(data.get('description') || '').trim()
       };
       if (remote) {
@@ -359,7 +334,7 @@
       } else {
         record.id = `local-${Date.now()}`; record.created_at = new Date().toISOString(); specimens = [record, ...specimens]; localStorage.setItem(STORE_KEY, JSON.stringify(specimens));
       }
-      selectedCategory = '전체'; updateCategoryControls(); renderSpecimens(); $('#upload-dialog').close(); form.reset(); chosenPhoto = null; $('#photo-preview').hidden = true; $('#photo-preview').removeAttribute('src'); $('#picker-placeholder').hidden = false;
+      renderSpecimens(); $('#upload-dialog').close(); form.reset(); chosenPhoto = null; $('#photo-preview').hidden = true; $('#photo-preview').removeAttribute('src'); $('#picker-placeholder').hidden = false;
       announce(remote ? '모두의 인덱스에 기록했어요.' : '이 기기의 미리보기에 기록했어요.'); document.querySelector('#archive').scrollIntoView({ behavior: 'smooth' });
     } catch (error) { errorBox.textContent = error.message || '저장하지 못했어요. 다시 시도해 주세요.'; errorBox.hidden = false; }
     finally { button.disabled = false; button.innerHTML = '인덱스에 기록하기 <span>↗</span>'; }
