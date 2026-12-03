@@ -37,7 +37,7 @@
   };
   function renderSpecimens() {
     const query = $('#search-input').value.trim().toLowerCase();
-    const filtered = specimens.filter((s) => (!query || `${s.name} ${s.observed_on || ''} ${s.specimen_type || ''} ${s.description || ''}`.toLowerCase().includes(query)));
+    const filtered = specimens.filter((s) => (!query || `${s.name} ${s.observed_on || ''} ${s.description || ''}`.toLowerCase().includes(query)));
     $('#result-label').textContent = '최근 등록된 표본';
     if ($('#nav-count')) $('#nav-count').textContent = String(specimens.length).padStart(2, '0');
     $('#collection-count').textContent = `(${String(specimens.length).padStart(2, '0')})`;
@@ -201,8 +201,7 @@
     const item = specimens.find((s) => String(s.id) === String(id)); if (!item) return;
     activeSpecimenId = item.id;
     const facts = [
-      ['관찰일', item.observed_on && dateLabel(item.observed_on)],
-      ['무엇인지', item.specimen_type]
+      ['관찰일', item.observed_on && dateLabel(item.observed_on)]
     ].filter(([, value]) => value);
     const factsMarkup = facts.length ? `<dl class="detail-facts">${facts.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join('')}</dl>` : '';
     const canDelete = !remote || Boolean(getOwnerToken(item.id));
