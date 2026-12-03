@@ -37,7 +37,7 @@
   };
   function renderSpecimens() {
     const query = $('#search-input').value.trim().toLowerCase();
-    const filtered = specimens.filter((s) => (!query || `${s.name} ${s.observer || ''} ${s.specimen_type || ''} ${s.description || ''}`.toLowerCase().includes(query)));
+    const filtered = specimens.filter((s) => (!query || `${s.name} ${s.observed_on || ''} ${s.specimen_type || ''} ${s.description || ''}`.toLowerCase().includes(query)));
     $('#result-label').textContent = '최근 등록된 표본';
     if ($('#nav-count')) $('#nav-count').textContent = String(specimens.length).padStart(2, '0');
     $('#collection-count').textContent = `(${String(specimens.length).padStart(2, '0')})`;
@@ -201,7 +201,7 @@
     const item = specimens.find((s) => String(s.id) === String(id)); if (!item) return;
     activeSpecimenId = item.id;
     const facts = [
-      ['관찰인', item.observer],
+      ['관찰일', item.observed_on && dateLabel(item.observed_on)],
       ['무엇인지', item.specimen_type]
     ].filter(([, value]) => value);
     const factsMarkup = facts.length ? `<dl class="detail-facts">${facts.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join('')}</dl>` : '';
@@ -312,10 +312,10 @@
   async function saveSpecimen(event) {
     event.preventDefault(); const form = event.currentTarget; const data = new FormData(form);
     const name = String(data.get('name') || '').trim();
-    const observer = String(data.get('observer') || '').trim();
+    const observedOn = String(data.get('observed_on') || '').trim();
     const specimenType = String(data.get('specimen_type') || '').trim();
     const errorBox = $('#form-error'); errorBox.hidden = true;
-    if (!name || !observer || !specimenType || !String(data.get('description') || '').trim()) { errorBox.textContent = '이름, 관찰인, 특징, 무엇인지를 모두 적어주세요.'; errorBox.hidden = false; return; }
+    if (!name || !observedOn || !specimenType || !String(data.get('description') || '').trim()) { errorBox.textContent = '이름, 관찰일, 특징, 무엇인지를 모두 적어주세요.'; errorBox.hidden = false; return; }
     if (specimenType.includes('진짜 나비')) { errorBox.textContent = '진짜 나비는 이 도감에 기록할 수 없어요.'; errorBox.hidden = false; return; }
     if (!chosenPhoto) { errorBox.textContent = '표본 사진을 먼저 선택해 주세요.'; errorBox.hidden = false; return; }
     const button = $('#submit-specimen'); button.disabled = true; button.textContent = '인덱스에 기록 중…';
@@ -323,7 +323,7 @@
       const deleteToken = remote ? `${crypto.randomUUID()}${crypto.randomUUID()}` : '';
       const image_url = await uploadPhoto(chosenPhoto);
       const record = {
-        name, observer, specimen_type: specimenType, category: '기록', image_url,
+        name, observed_on: observedOn, specimen_type: specimenType, category: '기록', image_url,
         description: String(data.get('description') || '').trim()
       };
       if (remote) {
